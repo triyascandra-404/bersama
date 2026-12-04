@@ -9,7 +9,7 @@ if(ok){try{if(!window.supabase)throw new Error('library Supabase tidak termuat')
 const msg=t=>{const x=$('#err');if(x)x.textContent=t||''};
 async function load(){if(!sb)return;const[a,b,e]=await Promise.all([sb.from('members').select('*').order('id'),sb.from('deposits').select('*').order('tx_date',{ascending:false}),sb.from('expenses').select('*').order('tx_date',{ascending:false})]);
 if(a.error||b.error){msg('Gagal memuat data: '+(a.error||b.error).message);return}
-S.m=a.data.map(m=>({id:m.id,n:m.name,t:+m.target}));S.x=b.data.map(r=>({id:r.id,d:r.tx_date,i:S.m.findIndex(m=>m.id==r.member_id),a:+r.amount,k:r.note||'',c:r.extra||''}));S.e=e.error?[]:e.data.map(r=>({id:r.id,d:r.tx_date,s:r.scope,i:S.m.findIndex(m=>m.id==r.member_id),a:+r.amount,k:r.note||'',c:r.extra||''}));msg(e.error?'Tabel pengeluaran belum ada — jalankan tambah-pengeluaran.sql di Supabase.':'');render()}
+S.m=a.data.map(m=>({id:m.id,n:m.name,t:+m.target}));S.x=b.data.map(r=>({id:r.id,d:r.tx_date,i:S.m.findIndex(m=>m.id==r.member_id),a:+r.amount,k:r.note||'',c:r.extra||''}));S.e=e.error?[]:e.data.map(r=>({id:r.id,d:r.tx_date,s:r.scope,i:S.m.findIndex(m=>m.id==r.member_id),a:+r.amount,k:r.note||'',c:r.extra||''}));msg(e.error?'Pengeluaran gagal dimuat: '+e.error.message:'');render()}
 async function chk(){admin=false;if(sb){const{data:{session}}=await sb.auth.getSession();if(session){const r=await sb.rpc('is_admin');admin=r.data===true}}render()}
 async function run(p){if(!admin)return;const r=await p;if(r.error)msg('Gagal menyimpan: '+r.error.message);await load()}
 function openLogin(){$('#login').style.display='flex';$('#le').focus()}
@@ -59,3 +59,4 @@ render();
 (async()=>{if(!sb){msg(sbErr?'Konfigurasi Supabase bermasalah ('+sbErr+'). Cek config.js: URL harus diawali https:// dan key harus lengkap.':'Isi config.js dengan URL dan anon key Supabase kamu.');render();return}
 sb.auth.onAuthStateChange(()=>setTimeout(chk,0));await chk();await load();
 sb.channel('tb').on('postgres_changes',{event:'*',schema:'public'},()=>load()).subscribe()})();
+                                                                                                              
