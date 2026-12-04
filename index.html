@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tabungan Bersama — Four Members</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="hero"><div class="wrap" style="padding:0"><h1>TABUNGAN BERSAMA</h1><h2>Four Members, satu tujuan.</h2><div id="role" class="role"></div><div class="rg" id="rg"></div></div></div>
+<div class="wrap"><div id="err" class="note" style="color:var(--warn)"></div></div>
+<div class="wrap" id="app"></div>
+<nav id="nav"></nav>
+<div id="login"><div class="card"><b>🔑 Login Admin</b><label>Email</label><input id="le" type="email" autocomplete="username"><label>Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><div id="lm"></div><div class="row"><button class="btn s" onclick="document.getElementById('login').style.display='none'">Batal</button><button class="btn" onclick="doLogin()">Masuk</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script></body></html>
