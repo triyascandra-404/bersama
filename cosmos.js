@@ -20,9 +20,9 @@
     }
   }
   var prev={},fR=function(n){return 'Rp '+Math.round(n).toLocaleString('id-ID')},fP=function(n){return n.toFixed(1).replace('.',',')+'%'};
-  window.Cosmos={count:function(root){
+  window.Cosmos={count:function(root,fresh){
     root.querySelectorAll('[data-n]').forEach(function(el){
-      var k=el.dataset.k||'',to=+el.dataset.n,f=el.dataset.f==='pct'?fP:fR,from=k in prev?prev[k]:0;prev[k]=to;
+      var k=el.dataset.k||'',to=+el.dataset.n,f=el.dataset.f==='pct'?fP:fR,from=(!fresh&&k in prev)?prev[k]:0;prev[k]=to;
       if(R||from===to){el.textContent=f(to);return}
       var t0=performance.now();el.textContent=f(from);
       var step=function(now){var p=Math.min(1,(now-t0)/700),e=1-Math.pow(1-p,3);el.textContent=f(from+(to-from)*e);if(p<1&&el.isConnected)requestAnimationFrame(step)};
