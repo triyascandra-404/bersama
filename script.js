@@ -68,13 +68,14 @@ function saveM(i,f,v){if(!admin)return;run(sb.from('members').update(f=='n'?{nam
 function demo(){if(!admin)return;const a=[[0,0,500],[0,1,400],[0,2,300],[0,3,500],[1,0,600],[1,1,400],[1,2,400],[1,3,500],[2,0,700],[2,1,300],[2,2,200],[2,3,600]],n=new Date();
 run(sb.from('deposits').insert(a.map(([m,i,v])=>{const d=new Date(n.getFullYear(),n.getMonth()-2+m,5);return{tx_date:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-05',member_id:S.m[i].id,amount:v*1000,note:'Contoh'}})))}
 function render(){$('#hello').textContent=greet()+(admin?', Admin':'');$('#today').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
-const ld=sb&&S.m[0]&&S.m[0].id===undefined&&!$('#err').textContent;$('#app').className='wrap'+(tab=='home'?'':' narrow')+(window.__lt!==tab?' enter':'');window.__lt=tab;$('#app').innerHTML=ld?skel():{home,setor,ang,bulan}[tab]();
+const ld=sb&&S.m[0]&&S.m[0].id===undefined&&!$('#err').textContent;$('#app').className='wrap'+(tab=='home'?'':' narrow')+(window.__lt!==tab?' enter':'');window.__fresh=window.__lt!==tab;window.__lt=tab;$('#app').innerHTML=ld?skel():{home,setor,ang,bulan}[tab]();
 $('#role').innerHTML=admin?'<span class="pill">Admin</span><button class="lk" onclick="logout()">Keluar</button>':'<span class="pill">Hanya lihat</span><button class="lk" onclick="openLogin()">Login admin</button>';
 if(!admin){document.querySelectorAll('.adm').forEach(x=>x.remove());if(tab=='ang')document.querySelectorAll('#app input').forEach(x=>x.disabled=true)}
 $('#nav').innerHTML=[['home','Beranda'],['setor','Transaksi'],['ang','Anggota'],['bulan','Bulanan']].map(([k,l])=>`<button class="${tab==k?'on':''}" ${tab==k?'aria-current="page"':''} onclick="tab='${k}';del=null;ed=null;ee=null;render();scrollTo(0,0)">${ICON[k]}<span>${l}</span></button>`).join('');
-window.Cosmos&&Cosmos.count($('#app'));requestAnimationFrame(()=>{document.querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w);document.querySelectorAll('[data-d]').forEach(x=>x.style.strokeDasharray=x.dataset.d)})}
-render();
-(async()=>{if(!sb){msg(sbErr?'Konfigurasi Supabase bermasalah ('+sbErr+'). Cek config.js: URL harus diawali https:// dan key harus lengkap.':'Isi config.js dengan URL dan anon key Supabase kamu.');render();return}
-sb.auth.onAuthStateChange(()=>setTimeout(chk,0));await chk();await load();
-sb.channel('tb').on('postgres_changes',{event:'*',schema:'public'},()=>load()).subscribe()})();
-  
+window.Cosmos&&Cosmos.count($('#app'),window.__fresh);window.UI&&UI.after(window.__fresh);requestAnimationFrame(()=>{document.querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w);document.querySelectorAll('[data-d]').forEach(x=>x.style.strokeDasharray=x.dataset.d)})}
+/* ===== Lapisan UI (Tahap 3): notifikasi, loading, validasi. Fungsi logika di atas tidak diubah. ===== */
+(function(){const _run=run,_addTx=addTx,_addEx=addEx;
+run=async function(p){if(!admin)return;let res,thrown;const b=window.UI&&UI.last(),label=window.UI?UI.describe(p):'Berhasil disimpan';window.UI&&UI.busy(true,b);
+const pp=Promise.resolve(p).then(r=>{res=r;return r},e=>{thrown=e;return{error:{message:String(e&&e.message||e)}}});
+try{await _run(pp)}finally{window.UI&&UI.busy(false,b)}
+if(win
