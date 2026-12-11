@@ -1,0 +1,15 @@
+/* Easter egg karakter (gambar asli). Hanya transform/opacity; aura menempel pada Sunop. */
+.ch{filter:drop-shadow(0 0 10px rgba(105,217,255,.35))}
+.ch-img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;position:relative}
+.mask-b .ch-img{-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}
+.sun{filter:none}
+.sun .ch-img{animation:sunspin 7s linear infinite;filter:drop-shadow(0 0 12px rgba(255,214,102,.55))}
+@keyframes sunspin{to{transform:rotate(360deg)}}
+.aura,.rays,.orbit{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none}
+.aura{width:260%;height:260%;margin:-130% 0 0 -130%;background:radial-gradient(circle,rgba(255,214,102,.5) 0%,rgba(169,155,255,.3) 34%,rgba(105,217,255,.16) 54%,transparent 70%);animation:pulse2 1.8s ease-in-out infinite}
+@keyframes pulse2{50%{transform:scale(1.12);opacity:.8}}
+.rays{width:230%;height:230%;margin:-115% 0 0 -115%;background:repeating-conic-gradient(rgba(255,224,130,.42) 0 5deg,rgba(169,155,255,0) 5deg 20deg);-webkit-mask-image:radial-gradient(circle,transparent 18%,#000 30%,transparent 68%);mask-image:radial-gradient(circle,transparent 18%,#000 30%,transparent 68%);animation:sunspin 14s linear infinite reverse}
+.orbit{width:0;height:0;animation:sunspin 3.6s linear infinite}
+.orbit i{position:absolute;left:0;top:0;width:6px;height:6px;margin:-3px;border-radius:50%;background:#FFE08A;box-shadow:0 0 8px 2px rgba(255,224,138,.7)}
+.orbit i:nth-child(3n+2){background:#69D9FF;box-shadow:0 0 8px 2px rgba(105,217,255,.7)}.orbit i:nth-child(3n){background:#A99BFF;box-shadow:0 0 8px 2px rgba(169,155,255,.7)}
+@media(prefers-reduced-motion:reduce){.ch{display:none}}
