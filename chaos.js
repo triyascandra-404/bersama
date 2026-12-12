@@ -43,9 +43,10 @@
       later(rnd(0,1400),function(){run(d,[{transform:tr(x,h+30,rnd(-30,30)),opacity:0,offset:0},{opacity:.95,offset:.12},{transform:tr(x+sw,h*.55,rnd(-200,200),1.1,.9),offset:.55,opacity:.95},{transform:tr(x-sw,-40,rnd(-400,400)),opacity:0,offset:1}],dur,{easing:'ease-out'})})})(i)};
   /* ---- pemicu ---- */
   var bag=[],last='',active=function(){return layer.querySelector('.ev')},typing=function(){var a=document.activeElement;return a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)};
-  var calm=function(){return !document.hidden&&!active()&&!typing()&&!document.body.classList.contains('busy')&&getComputedStyle(document.getElementById('login')||document.body).display!=='flex'};
-  C.fire=function(name,force){if(!force&&!calm())return false;if(!name){if(!bag.length)bag=['astro','ufo','planet','comet','alien','shower'].sort(function(){return Math.random()-.5});name=bag.pop();if(name==last)name=bag.pop()||'astro'}
+  var calm=function(){return !document.hidden&&!active()&&!typing()&&!document.body.classList.contains('busy')&&!(typeof tab!=='undefined'&&tab==='setor')&&getComputedStyle(document.getElementById('login')||document.body).display!=='flex'};
+  C.fire=function(name,force){if(!force&&!calm())return false;if(!name){if(!bag.length)bag=['astro','ufo','planet','comet','alien','shower','sunop'].sort(function(){return Math.random()-.5});name=bag.pop();if(name==last)name=bag.pop()||'astro'}
     last=name;(C.ev[name]||C.ev.astro)();return name};
+  C.calm=calm;
   var tick=function(){setTimeout(function(){C.fire();tick()},rnd(M?32000:20000,M?68000:46000)/C.rate)};
   setTimeout(function(){C.fire();tick()},rnd(7000,12000));
   /* ---- ledakan koin ---- */
@@ -81,4 +82,4 @@
     UI.toast=function(x,ty,ms){t.apply(this,arguments);if(ty==='err'||!/berhasil dicatat/.test(x))return;try{C.coins(!/^Pengeluaran/.test(x))}catch(e){}}};
   hook();
 })();
-                                                     
+     
